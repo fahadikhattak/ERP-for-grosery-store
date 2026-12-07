@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+*.log
+.env*
+.DS_Store
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Capacitor Android build artifacts (regenerate with `npx cap sync android`)
+android/build
+android/app/build
+android/.gradle
+android/app/src/main/assets/public
+android/app/src/main/assets/capacitor.config.json
+iQra-Traders.apk

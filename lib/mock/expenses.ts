@@ -1,0 +1,75 @@
+import type { Expense, ExpenseType } from "../types";
+import { daysAgo } from "../format";
+
+export const EXPENSE_CATEGORIES: Record<ExpenseType, string[]> = {
+  home: [
+    "Kitchen / groceries",
+    "House rent",
+    "Utility bills",
+    "School fees",
+    "Medical",
+    "Transport",
+    "Clothes / personal",
+    "Mobile balance",
+    "Misc home",
+  ],
+  shop: [
+    "Rent",
+    "Electricity",
+    "Gas",
+    "Water",
+    "Internet / PTCL",
+    "Salaries & wages",
+    "Freight / transport",
+    "Packaging / bags",
+    "Repairs & maintenance",
+    "Staff tea / food",
+    "Cleaning",
+    "Misc shop",
+  ],
+  other: [
+    "Government / tax",
+    "Bank charges",
+    "Donation / Zakat",
+    "Misc",
+  ],
+};
+
+export const EXPENSE_TYPE_LABEL: Record<ExpenseType, string> = {
+  home: "Home",
+  shop: "Shop",
+  other: "Other",
+};
+
+export const expenses: Expense[] = [
+  { id: "exp-01", type: "shop", category: "Rent", amount: 2500000, paidFrom: "bank", date: daysAgo(6), recurring: true, note: "Monthly shop rent" },
+  { id: "exp-02", type: "shop", category: "Electricity", amount: 845000, paidFrom: "cash", date: daysAgo(4), note: "WAPDA bill" },
+  { id: "exp-03", type: "shop", category: "Gas", amount: 120000, paidFrom: "cash", date: daysAgo(9) },
+  { id: "exp-04", type: "shop", category: "Internet / PTCL", amount: 350000, paidFrom: "bank", date: daysAgo(11), recurring: true },
+  { id: "exp-05", type: "shop", category: "Salaries & wages", amount: 4200000, paidFrom: "cash", date: daysAgo(3), recurring: true, note: "Two helpers" },
+  { id: "exp-06", type: "shop", category: "Freight / transport", amount: 230000, paidFrom: "cash", date: daysAgo(2) },
+  { id: "exp-07", type: "shop", category: "Packaging / bags", amount: 180000, paidFrom: "cash", date: daysAgo(5) },
+  { id: "exp-08", type: "shop", category: "Repairs & maintenance", amount: 450000, paidFrom: "cash", date: daysAgo(14), note: "Fridge compressor" },
+  { id: "exp-09", type: "shop", category: "Staff tea / food", amount: 165000, paidFrom: "cash", date: daysAgo(1) },
+  { id: "exp-10", type: "shop", category: "Cleaning", amount: 90000, paidFrom: "cash", date: daysAgo(8) },
+  { id: "exp-11", type: "home", category: "Kitchen / groceries", amount: 800000, paidFrom: "cash", date: daysAgo(2), note: "Ghar ka rashan" },
+  { id: "exp-12", type: "home", category: "School fees", amount: 1200000, paidFrom: "bank", date: daysAgo(12), recurring: true },
+  { id: "exp-13", type: "home", category: "Medical", amount: 320000, paidFrom: "cash", date: daysAgo(7) },
+  { id: "exp-14", type: "home", category: "House rent", amount: 1800000, paidFrom: "bank", date: daysAgo(16), recurring: true },
+  { id: "exp-15", type: "home", category: "Transport", amount: 240000, paidFrom: "cash", date: daysAgo(3) },
+  { id: "exp-16", type: "home", category: "Clothes / personal", amount: 550000, paidFrom: "cash", date: daysAgo(19) },
+  { id: "exp-17", type: "home", category: "Mobile balance", amount: 100000, paidFrom: "jazzcash", date: daysAgo(4) },
+  { id: "exp-18", type: "home", category: "Misc home", amount: 220000, paidFrom: "cash", date: daysAgo(10) },
+  { id: "exp-19", type: "other", category: "Government / tax", amount: 300000, paidFrom: "bank", date: daysAgo(20) },
+  { id: "exp-20", type: "other", category: "Bank charges", amount: 45000, paidFrom: "bank", date: daysAgo(13) },
+  { id: "exp-21", type: "other", category: "Donation / Zakat", amount: 200000, paidFrom: "cash", date: daysAgo(15) },
+  { id: "exp-22", type: "other", category: "Misc", amount: 150000, paidFrom: "cash", date: daysAgo(22) },
+  { id: "exp-23", type: "shop", category: "Rent", amount: 2500000, paidFrom: "bank", date: daysAgo(37), recurring: true },
+  { id: "exp-24", type: "shop", category: "Electricity", amount: 910000, paidFrom: "cash", date: daysAgo(34) },
+  { id: "exp-25", type: "shop", category: "Salaries & wages", amount: 4200000, paidFrom: "cash", date: daysAgo(33), recurring: true },
+  { id: "exp-26", type: "home", category: "Kitchen / groceries", amount: 750000, paidFrom: "cash", date: daysAgo(31) },
+  { id: "exp-27", type: "home", category: "House rent", amount: 1800000, paidFrom: "bank", date: daysAgo(45), recurring: true },
+  { id: "exp-28", type: "other", category: "Government / tax", amount: 300000, paidFrom: "bank", date: daysAgo(50) },
+  { id: "exp-29", type: "shop", category: "Internet / PTCL", amount: 350000, paidFrom: "bank", date: daysAgo(41), recurring: true },
+  { id: "exp-30", type: "shop", category: "Freight / transport", amount: 260000, paidFrom: "cash", date: daysAgo(38) },
+];

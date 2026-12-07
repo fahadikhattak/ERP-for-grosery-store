@@ -1,0 +1,138 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  ::selection {
+    background: #d3e9e0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f6b4f;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #dcd8cf;
+    border-radius: 999px;
+    border: 2px solid #fbfaf7;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9c4b9;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply min-w-0 rounded-xl border border-line bg-white shadow-card;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[12px] font-medium text-muted;
+  }
+
+  .input {
+    @apply h-10 w-full rounded-lg border border-line bg-white px-3 text-[14px] text-ink placeholder:text-muted/60 shadow-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:bg-paper;
+  }
+
+  .select {
+    @apply h-10 w-full appearance-none rounded-lg border border-line bg-white px-3 pr-8 text-[14px] text-ink shadow-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B716C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  .textarea {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-[14px] text-ink placeholder:text-muted/60 shadow-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15;
+  }
+
+  .tbl {
+    @apply w-full border-collapse text-left text-[13.5px];
+  }
+  .tbl thead th {
+    @apply sticky top-0 z-[1] whitespace-nowrap border-b border-line bg-white/95 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted backdrop-blur;
+  }
+  .tbl tbody td {
+    @apply border-b border-line/70 px-3 py-2.5 align-middle;
+  }
+  .tbl tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .tbl tbody tr {
+    @apply transition-colors;
+  }
+  .tbl tbody tr:hover {
+    @apply bg-brand-50/40;
+  }
+
+  .kpi-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-muted;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-drawer {
+  animation: drawerIn 180ms ease-out;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible;
+  }
+  .receipt-print {
+    position: fixed;
+    inset: 0;
+    margin: 0 auto;
+    width: 80mm;
+    box-shadow: none !important;
+  }
+}
